@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>WebHub Hire prototype</title>
+<meta name="claude:search" content="A clickable prototype of WebHub Hire, a skills-first hiring web app. Job seekers browse work, build a proof-of-skill profile and apply; employers post jobs, browse talent and move candidates to interview and offer. Deep space look with a chrome W, and a galaxy transition between screens. Also: job board demo, recruiting app, hiring marketplace mockup.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header class="wrap"><a class="brand" href="#home"><img src="assets/mark.svg" alt="">WebHub<span>Hire</span></a><nav id="nav" aria-label="Main"></nav><div id="who"></div></header>
+<main id="main" class="wrap"></main>
+<footer class="wrap"><div><strong>WebHub Hire</strong>, part of WebHub Apps. Prototype: every person, company and job here is a made-up sample, and nothing is sent.</div>
+<div class="row"><label for="pace">Signature transition</label><select id="pace"><option value="full">Full</option><option value="quick">Quick</option><option value="off">Off</option></select><button class="btn small" data-act="reset">Reset demo</button></div></footer>
+<div id="toast" role="status"></div>
+<canvas id="universe" aria-hidden="true" hidden></canvas>
+<script src="universe.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body></html>
