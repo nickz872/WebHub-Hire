@@ -31,3 +31,8 @@ export function getMissingEnvByFeature(): MissingEnvByFeature {
         : ["AI_PROVIDER", ...missing(["OPENAI_API_KEY", "ANTHROPIC_API_KEY"])];
   return { supabase: missing(supabase), ai, stripe: missing(stripe) };
 }
+
+/** Optional server-only setting; it is never added to public health output. */
+export function getAdminEmail(): string {
+  return process.env.ADMIN_EMAIL?.trim().toLowerCase() ?? "";
+}
