@@ -8,7 +8,7 @@ const readRoute = () => {
 const main = document.querySelector('main');
 const universe = createUniverse(document.querySelector('#universe-transition'));
 let current = readRoute(), busy = false, queued = null;
-const titles = {'home':'Potential has no prerequisites.','find-work':'Find work','hire-talent':'Hire talent'};
+const titles = {'home':'Potential without limits.','find-work':'Find work','hire-talent':'Hire talent'};
 function show(route, focus = false) {
   current=route;
   document.querySelectorAll('.view').forEach(el => {el.hidden=el.id!==route;});
