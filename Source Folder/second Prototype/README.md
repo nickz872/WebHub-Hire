@@ -1,4 +1,4 @@
-# WebHub Hire: full app prototype
+# WebHub Hire: second Prototype
 
 Clickable demo of the whole app. Open `index.html` through any web server (or a Vercel preview).
 
