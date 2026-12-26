@@ -16,12 +16,13 @@ export async function GET(request: NextRequest) {
   const tokenHash = params.get("token_hash");
   const type = params.get("type");
   const intent = parseIntent(params.get("intent"));
-  const failure = () => redirectLocal("/login?error=callback");
+  // Keep the validated role for a replacement link. Drop all callback credentials.
+  const failure = () => redirectLocal(intent ? `/login?error=callback&intent=${intent}` : "/login?error=callback");
 
   if ((!code && !tokenHash) || (code && tokenHash) || (tokenHash && type !== "email" && type !== "magiclink" && type !== "signup")) return failure();
-  const supabase = await createClient();
-  if (!supabase) return failure();
   try {
+    const supabase = await createClient();
+    if (!supabase) return failure();
     const result = code
       ? await supabase.auth.exchangeCodeForSession(code)
       : await supabase.auth.verifyOtp({ token_hash: tokenHash!, type: type as "email" | "magiclink" | "signup" });

@@ -20,6 +20,19 @@ test("unauthenticated dashboards never disclose dashboard content", async ({ req
   }
 });
 
+test("failed sign-in keeps the public role and discards callback credentials", async ({ request }) => {
+  for (const intent of ["job_seeker", "employer", "admin", "unknown"]) {
+    const response = await request.get(`/auth/callback?code=invalid&intent=${intent}&next=%2Fhire-talent`, { maxRedirects: 0 });
+    const valid = intent === "job_seeker" || intent === "employer";
+    expect(response.status()).toBe(303);
+    expect(response.headers().location).toBe(valid ? `/login?error=callback&intent=${intent}` : "/login?error=callback");
+    if (valid) {
+      const retry = await request.get(response.headers().location);
+      expect(await retry.text()).toContain(intent === "job_seeker" ? "Sign in to find work." : "Sign in to hire talent.");
+    }
+  }
+});
+
 test("missing or invalid callback stays local; sign-out is POST only", async ({ request }) => {
   for (const suffix of ["", "?code=invalid&next=https%3A%2F%2Fevil.invalid", "?token_hash=invalid&type=email&next=%2F%2Fevil.invalid", "?token_hash=invalid&type=unknown"]) {
     const response = await request.get("/auth/callback" + suffix, { maxRedirects: 0 });
